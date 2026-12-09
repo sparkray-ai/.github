@@ -1,0 +1,36 @@
+name: SDK / Integration Issue
+description: Report a typed contract mismatch, transport bug, or ergonomic issue in an SDK, CLI, MCP, ComfyUI, or n8n package
+title: "[SDK]: "
+labels: ["sdk", "triage"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected package
+      options:
+        - "@sparkray/sdk (TypeScript)"
+        - "sparkray (Python)"
+        - "sparkray-go (Go)"
+        - "sparkray-java (Java)"
+        - "sparkray-php (PHP)"
+        - "@sparkray/cli"
+        - "@sparkray/mcp"
+        - "@sparkray/skill"
+        - "comfyui-sparkray"
+        - "n8n-nodes-sparkray"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Issue details
+      description: Describe the type mismatch, runtime behavior, or feature gap.
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal code example
+      description: Include a small reproducible example without secrets.
+    validations:
+      required: false

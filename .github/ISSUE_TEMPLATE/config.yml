@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: SparkRay Documentation
+    url: https://sparkray.ai/docs
+    about: Guides, API reference, SDK examples, and authentication setup
+  - name: Service Status
+    url: https://status.sparkray.ai
+    about: Live availability and incident updates for api.sparkray.ai and mcp.sparkray.ai
+  - name: Security Vulnerability Report
+    url: https://github.com/sparkray-ai/.github/blob/main/SECURITY.md
+    about: Report security issues privately to security@sparkray.ai
+  - name: Account & Billing Support
+    url: https://sparkray.ai/contact
+    about: Contact Sonovista Technology Limited support for billing or account-specific questions

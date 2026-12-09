@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a bug in a SparkRay SDK, CLI, MCP server, or integration
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Please remove any API keys (`sk-sr-...`), signed download URLs, or private payloads before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal code snippet, CLI command, or request shape (redacted).
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Package/SDK version, runtime version (Node/Python/Go/Java/PHP), and OS.
+      placeholder: "@sparkray/sdk 0.1.0, Node 22.13, macOS 15"
+    validations:
+      required: true
+  - type: input
+    id: request_id
+    attributes:
+      label: X-Request-Id or Task ID (optional)
+      description: If this involved an API error, share the `X-Request-Id` or `taskId` (never your API key).

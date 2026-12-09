@@ -1,0 +1,36 @@
+name: Model Request
+description: Request a new model family, task endpoint, or parameter on SparkRay
+title: "[Model Request]: "
+labels: ["model-request"]
+body:
+  - type: input
+    id: model_name
+    attributes:
+      label: Model name & provider
+      placeholder: "e.g. Example Video 2.0 (image-to-video)"
+    validations:
+      required: true
+  - type: dropdown
+    id: modality
+    attributes:
+      label: Modality
+      options:
+        - Video
+        - Image
+        - Audio
+        - Text / LLM
+        - 3D / Other
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case & desired parameters
+      description: Share how you plan to use this model and any specific parameters (resolution, duration, aspect ratio, streaming, etc.).
+    validations:
+      required: true
+  - type: input
+    id: reference_url
+    attributes:
+      label: Official model page or paper link (optional)
+      placeholder: "https://..."

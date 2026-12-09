@@ -1,3 +1,5 @@
+<p align="center"><a href="https://sparkray.ai"><img src="./assets/sparkray-banner.png" alt="SparkRay — Unified Multimodal AI API & Creative Studio" width="100%" /></a></p>
+
 <div align="center">
 
 # SparkRay
@@ -7,8 +9,6 @@
 **100+ production model families · Transparent USD per-request billing · One API contract**
 
 [**Get an API Key**](https://sparkray.ai) &nbsp;·&nbsp; [Models](https://sparkray.ai/models) &nbsp;·&nbsp; [Documentation](https://sparkray.ai/docs) &nbsp;·&nbsp; [Status](https://status.sparkray.ai) &nbsp;·&nbsp; [Remote MCP](https://mcp.sparkray.ai)
-
-<sub>[中文快速入口](#-中文简介)</sub>
 
 </div>
 
@@ -96,18 +96,8 @@ A `202 Accepted` response returns a `taskId`. Poll `GET /api/v1/jobs/recordInfo?
 
 <br>
 
-## 中文简介
-
-**SparkRay** 是面向开发者与创意团队的一站式多模态 AI 模型 API 平台，一个接口即可调用全球主流视频、图像、音频与大语言模型：
-
-- **统一接口与 USD 透明计价**：无复杂积分换算，调用前即可获取精确美元报价，失败任务自动全额释放预扣。
-- **开箱即用的工具生态**：提供 TypeScript / Python / Go / Java / PHP 官方 SDK、CLI、本地与托管 MCP（`https://mcp.sparkray.ai`）、Agent Skill、ComfyUI 节点及 n8n 节点。
-- **快速链接**：[官网与控制台](https://sparkray.ai) · [开发文档](https://sparkray.ai/docs) · [模型目录](https://sparkray.ai/models) · [服务状态](https://status.sparkray.ai)
-
-<br>
-
 ---
 
 <div align="center">
-  <sub>Operated by <b>Sonovista Technology Limited</b> · <a href="https://sparkray.ai/docs">Docs</a> · <a href="https://status.sparkray.ai">Status</a> · <a href="https://sparkray.ai/contact">Support</a></sub>
+  <sub><b>SparkRay</b> · <a href="https://sparkray.ai/docs">Docs</a> · <a href="https://status.sparkray.ai">Status</a> · <a href="https://sparkray.ai/contact">Support</a></sub>
 </div>

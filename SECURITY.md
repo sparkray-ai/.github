@@ -1,6 +1,6 @@
 # Security Policy
 
-**Sonovista Technology Limited** takes the security of SparkRay (`sparkray.ai`, `api.sparkray.ai`, `mcp.sparkray.ai`, and all official SDKs and integrations under the `sparkray-ai` GitHub organization) seriously.
+**SparkRay** takes the security of its platform (`sparkray.ai`, `api.sparkray.ai`, `mcp.sparkray.ai`, and all official SDKs and integrations under the `sparkray-ai` GitHub organization) seriously.
 
 ## Reporting a Vulnerability
 

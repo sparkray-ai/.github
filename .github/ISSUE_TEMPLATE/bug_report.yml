@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for reporting a bug! Please remove any API keys (`sk-sr-...`), signed download URLs, or private payloads before submitting.
+        Thank you for reporting a bug! Issues are public. Never paste an API key (`sk-sr-...`), a signed download or upload URL, a webhook signing secret, or private input files. The request ID and task ID below are enough for us to find your request.
   - type: textarea
     id: description
     attributes:
@@ -22,16 +22,56 @@ body:
       render: shell
     validations:
       required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      description: Which SparkRay package or tool were you using?
+      options:
+        - "@sparkray/sdk (TypeScript)"
+        - "sparkray (Python)"
+        - "github.com/sparkray-ai/sparkray-go (Go)"
+        - "ai.sparkray:sparkray-java (Java)"
+        - "sparkray/sparkray-php (PHP)"
+        - "@sparkray/cli"
+        - "@sparkray/mcp"
+        - "@sparkray/skill"
+        - "comfyui-sparkray"
+        - "@sparkray/n8n-nodes-sparkray"
+        - "Direct HTTP call (no SparkRay package)"
+    validations:
+      required: true
+  - type: input
+    id: tool_version
+    attributes:
+      label: Tool version
+      description: The package version, or the commit you built it from if you installed from source.
+      placeholder: "0.2.0 (commit 1a2b3c4)"
+    validations:
+      required: true
   - type: input
     id: environment
     attributes:
       label: Environment
-      description: Package/SDK version, runtime version (Node/Python/Go/Java/PHP), and OS.
-      placeholder: "@sparkray/sdk 0.1.0, Node 22.13, macOS 15"
+      description: Runtime version (Node/Python/Go/Java/PHP, ComfyUI or n8n) and OS.
+      placeholder: "Node 22.13, macOS 15"
     validations:
       required: true
   - type: input
     id: request_id
     attributes:
-      label: X-Request-Id or Task ID (optional)
-      description: If this involved an API error, share the `X-Request-Id` or `taskId` (never your API key).
+      label: Request ID (optional)
+      description: The `X-SparkRay-Request-Id` response header, the `request_id` field of an error response, or the request ID shown in the SDK or tool error.
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID (optional)
+      description: The task's `taskId` (starts with `sr_`), if a task was involved.
+      placeholder: "sr_..."
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed every API key, signed URL and webhook secret from this report.
+          required: true

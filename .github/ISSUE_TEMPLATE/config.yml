@@ -5,7 +5,7 @@ contact_links:
     about: Guides, API reference, SDK examples, and authentication setup
   - name: Service Status
     url: https://status.sparkray.ai
-    about: Live availability and incident updates for api.sparkray.ai and mcp.sparkray.ai
+    about: Availability and incident updates for api.sparkray.ai
   - name: Security Vulnerability Report
     url: https://github.com/sparkray-ai/.github/blob/main/SECURITY.md
     about: Report security issues privately to security@sparkray.ai

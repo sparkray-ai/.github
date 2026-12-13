@@ -6,15 +6,15 @@
 
 ### Unified Multimodal AI API for Video, Image, Audio & Text Generation
 
-**100+ production model families · Transparent USD per-request billing · One API contract**
+**One API key · Pay as you go in US dollars · One task lifecycle for every media model**
 
-[**Get an API Key**](https://sparkray.ai) &nbsp;·&nbsp; [Models](https://sparkray.ai/models) &nbsp;·&nbsp; [Documentation](https://sparkray.ai/docs) &nbsp;·&nbsp; [Status](https://status.sparkray.ai) &nbsp;·&nbsp; [Remote MCP](https://mcp.sparkray.ai)
+[**Get an API Key**](https://sparkray.ai/console/keys) &nbsp;·&nbsp; [Models](https://sparkray.ai/models) &nbsp;·&nbsp; [Documentation](https://sparkray.ai/docs) &nbsp;·&nbsp; [Status](https://status.sparkray.ai)
 
 </div>
 
 <br>
 
-Modern generative AI spans dozens of specialized providers — each with its own authentication scheme, polling semantics, file-upload protocol, and credit table. **SparkRay** places a single, reliable developer gateway in front of leading video, image, audio, and language models so switching models is a string change, not an integration rewrite.
+**SparkRay** puts video, image, audio and language models behind one API at `api.sparkray.ai`. Every media model follows the same task lifecycle, so moving to another model means changing the model ID and its input fields, not rewriting your integration.
 
 <br>
 
@@ -25,23 +25,21 @@ Your App / Agent / Workflow (SDK · CLI · MCP · ComfyUI · n8n)
                       │
                       ▼  HTTPS + Bearer sk-sr-...
            ┌──────────────────────┐
-           │   api.sparkray.ai    │  Unified Auth · USD Quotes · Idempotency
+           │   api.sparkray.ai    │  USD quotes · Idempotency · Spend caps
            └──────────┬───────────┘
                       │
         ┌─────────────┴─────────────┐
         ▼                           ▼
- Asynchronous Media Queue     Synchronous LLM Gateway
-  • Video · Image · Audio      • OpenAI /v1/chat/completions
-  • 202 Accepted + taskId      • Anthropic /v1/messages
-  • Signed Webhooks (HMAC)     • Gemini generateContent
-        │
-        ▼
-  files.sparkray.ai  (Signed, time-bounded delivery URLs)
+ Asynchronous media tasks     Text models
+  • Video · Image · Audio      • /v1/chat/completions
+  • 202 Accepted + taskId      • /v1/responses · /v1/messages
+  • Signed webhooks (HMAC)     • /v1/embeddings · streaming
 ```
 
-- **Transparent USD pricing, never opaque credits** — Query the exact USD estimate before execution; SparkRay holds only the quoted amount and settles actual usage. Failed tasks release the hold automatically at `$0.00`.
-- **One consistent contract** — Media generation follows one durable async lifecycle (`createTask` → `202` → poll or signed `X-SparkRay-Signature` webhook). Text models speak OpenAI, Anthropic, and Gemini wire formats out of the box.
-- **Built for reliability & governance** — Per-key USD spend caps, `Idempotency-Key` safety, per-request retention overrides (`X-SparkRay-Retention`), and instant output deletion (`DELETE /v1/tasks/{taskId}/content`).
+- **USD pay-as-you-go pricing** — A free quote returns the USD amount that would be reserved for your exact request before anything runs. Billing is settled per task: the reservation is held while a task runs, and a rejected or failed task's reservation is released.
+- **A price guard for paid calls** — Send the quoted amount as `expectedCost`. If the reservation would be higher, the request is refused with `409` and no task is created.
+- **One consistent contract** — Media generation follows one async lifecycle (`POST /v1/tasks` → `202` with `taskId` → poll `GET /v1/tasks/{taskId}` or receive a webhook signed with `X-SparkRay-Signature`). Text models are served on compatible endpoints: `/v1/chat/completions`, `/v1/responses`, `/v1/messages` and `/v1/embeddings`.
+- **Built for reliability & governance** — Repeating a create with the same `Idempotency-Key` returns the original task instead of creating a second one, spend caps per API key, and permanent deletion of a task's inputs and outputs (`DELETE /v1/tasks/{taskId}/content`).
 
 <br>
 
@@ -49,10 +47,10 @@ Your App / Agent / Workflow (SDK · CLI · MCP · ComfyUI · n8n)
 
 | Modality | Workflows & Highlights |
 |:--|:--|
-| **Video** | Text-to-video, image-to-video, first/last-frame control, video editing, upscaling, lip-sync & talking avatars<br><sub>Seedance 2.5 · Kling 3.0 · MiniMax H3 · Wan 3.0 · LTX 2.5 · Vidu Q3 · Veo</sub> |
-| **Image** | High-resolution text-to-image, multi-reference editing, inpainting, LoRA inference & upscaling<br><sub>GPT Image 2.5 · Nano Banana Pro · Seedream 5.0 Pro · Qwen Image 3.0 · FLUX.1 Dev · Z-Image</sub> |
-| **Text & Reasoning** | Streaming chat, tool calling, structured outputs, and multimodal vision/audio inputs<br><sub>Claude · GPT · Gemini · DeepSeek · Kimi · Qwen · GLM</sub> |
-| **Audio** | Multi-speaker text-to-speech, music generation, sound effects & transcription<br><sub>Gemini TTS · Suno · MiniMax Music · MiniMax Speech · Seed Speech</sub> |
+| **Video** | Text-to-video, image-to-video and video editing<br><sub>Seedance · Kling · MiniMax · Wan · LTX · Vidu · Veo</sub> |
+| **Image** | Text-to-image, multi-reference editing and LoRA inference<br><sub>GPT Image · Nano Banana · Seedream · Qwen Image · FLUX · Z-Image</sub> |
+| **Text & Reasoning** | Chat with streaming over OpenAI-compatible endpoints<br><sub>Claude · GPT · Gemini · DeepSeek · Kimi · Qwen · GLM</sub> |
+| **Audio** | Text-to-speech and music generation<br><sub>Gemini TTS · Suno · MiniMax · Seed Speech</sub> |
 
 <div align="right"><a href="https://sparkray.ai/models"><b>Explore the full model catalog »</b></a></div>
 
@@ -60,39 +58,102 @@ Your App / Agent / Workflow (SDK · CLI · MCP · ComfyUI · n8n)
 
 ## Quickstart
 
+Quote first, decide, then pay. Needs `curl`, `jq`, `uuidgen` and your key in `SPARKRAY_API_KEY`. Run the blocks in order in one bash or zsh session.
+
+**0. Check your key and pick a model (free, read-only).**
+
 ```bash
-curl https://api.sparkray.ai/api/v1/jobs/createTask \
+curl -sS https://api.sparkray.ai/v1/models \
   -H "Authorization: Bearer $SPARKRAY_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-        "model": "bytedance/seedance-2.5/text-to-video",
-        "input": { "prompt": "A ceramic lantern glowing gently in morning mountain mist" }
-      }'
+  | jq -r 'if .data then .data[].id else .error.message end'
 ```
 
-A `202 Accepted` response returns a `taskId`. Poll `GET /api/v1/jobs/recordInfo?taskId=...` until terminal status, or provide `callBackUrl` to receive an HMAC-SHA256 signed webhook.
+Replace `<model-id>` below with one of those IDs. Input fields depend on the model; `GET /v1/models/<model-id>` returns its schema.
+
+**1. Get a free quote.** It reserves nothing and creates nothing.
+
+```bash
+MODEL='<model-id>'
+INPUT='{"prompt": "A ceramic lantern glowing gently in morning mountain mist"}'
+IDEMPOTENCY_KEY=$(uuidgen)
+
+QUOTE=$(curl -sS https://api.sparkray.ai/api/v1/jobs/quote \
+  -H "Authorization: Bearer $SPARKRAY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "$(jq -n --arg model "$MODEL" --argjson input "$INPUT" '{model: $model, input: $input}')")
+printf '%s\n' "$QUOTE" | jq '{code, msg, amountUsd: .data.amountUsd, maxAmountUsd: .data.maxAmountUsd}'
+AMOUNT=$(printf '%s' "$QUOTE" | jq -r '.data | (.amountUsd // .amount) | strings')
+```
+
+`amountUsd` is the amount step 2 would reserve. `maxAmountUsd`, present for some models only, is the worst case for this input. A `503` means pricing is temporarily unavailable: quote again later, do not create the task without a quote.
+
+**2. Paid step — run it only after you accept the quoted amount.** It sends `expectedCost` exactly as quoted; if the price has gone up the server answers `409` and creates nothing. Without a positive decimal quote nothing is sent. The `Idempotency-Key` comes from step 1, so if this call times out you can run this block again: the server returns the original task instead of creating and charging a second one.
+
+```bash
+TASK_ID=''
+DECIMAL='^[0-9]+([.][0-9]+)?$'
+NONZERO='[1-9]'
+if [[ $AMOUNT =~ $DECIMAL && $AMOUNT =~ $NONZERO ]]; then
+  CREATED=$(curl -sS https://api.sparkray.ai/v1/tasks \
+    -H "Authorization: Bearer $SPARKRAY_API_KEY" \
+    -H "Content-Type: application/json" \
+    -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+    -d "$(jq -n --arg model "$MODEL" --argjson input "$INPUT" --arg cost "$AMOUNT" \
+          '{model: $model, input: $input, expectedCost: $cost}')")
+  printf '%s\n' "$CREATED" | jq .
+  TASK_ID=$(printf '%s' "$CREATED" | jq -r '.taskId // empty')
+else
+  echo "No usable quote; nothing was created." >&2
+fi
+```
+
+**3. Wait for the result.** A task's deadline is 20 minutes after it was created, so this waits at most 21 minutes.
+
+```bash
+if [ -n "$TASK_ID" ]; then
+  END=$((SECONDS + 1260))
+  DELAY=2
+  while :; do
+    TASK=$(curl -sS "https://api.sparkray.ai/v1/tasks/$TASK_ID" \
+      -H "Authorization: Bearer $SPARKRAY_API_KEY")
+    STATE=$(printf '%s' "$TASK" | jq -r '.state // empty')
+    case "$STATE" in
+      queued|running) ;;
+      *) break ;;
+    esac
+    if [ "$SECONDS" -ge "$END" ]; then
+      echo "Task $TASK_ID is still $STATE. Run this block again later; do not create it again." >&2
+      break
+    fi
+    sleep "$DELAY"
+    DELAY=5
+  done
+  printf '%s\n' "$TASK" | jq 'if .error then . else {taskId, state, settled, cost, errorCode, errorMessage, output} end'
+else
+  echo "No task was created; nothing to wait for." >&2
+fi
+```
+
+The task ends as `succeeded`, `failed`, `expired` or `canceled`. `cost` is the reservation while `settled` is `false` and the final charge once it is `true`. An `errorCode` of `review_pending` on a queued or running task means it is being verified: keep polling, never resubmit. If polling stops on a network or rate-limit error, run step 3 again: it resumes waiting for the same task. `output` is model-specific; `POST /api/v1/common/download-url` returns a short-lived download link for a file in it — use it right away and do not store or log it. Set `webhookUrl` (public HTTPS) on the create call to be notified instead of polling.
 
 <br>
 
-## Official SDKs
+## Ecosystem
 
-| Language | Package | Repository |
+Nothing is on a public package registry yet. Install from the source repository; registry packages follow with the first release under the names below.
+
+| Repository | What it is | Package name |
 |:--|:--|:--|
-| **TypeScript / JS** | `npm install @sparkray/sdk` | [sparkray-sdk](https://github.com/sparkray-ai/sparkray-sdk) |
-| **Python** | `pip install sparkray` | [sparkray-python](https://github.com/sparkray-ai/sparkray-python) |
-| **Go** | `go get github.com/sparkray-ai/sparkray-go` | [sparkray-go](https://github.com/sparkray-ai/sparkray-go) |
-| **Java** | Maven `ai.sparkray:sparkray-java` | [sparkray-java](https://github.com/sparkray-ai/sparkray-java) |
-| **PHP** | `composer require sparkray/sparkray-php` | [sparkray-php](https://github.com/sparkray-ai/sparkray-php) |
-
-## Developer Tools & Integrations
-
-| Integration | Quick Start | Repository |
-|:--|:--|:--|
-| **CLI** | `npx @sparkray/cli status` | [sparkray-cli](https://github.com/sparkray-ai/sparkray-cli) |
-| **MCP Server** | Local stdio (`npx @sparkray/mcp`) or hosted `https://mcp.sparkray.ai/mcp` | [sparkray-mcp](https://github.com/sparkray-ai/sparkray-mcp) |
-| **Agent Skill** | `npx skills add sparkray-ai/sparkray-skill` | [sparkray-skill](https://github.com/sparkray-ai/sparkray-skill) |
-| **ComfyUI Nodes** | `git clone https://github.com/sparkray-ai/comfyui-sparkray` | [comfyui-sparkray](https://github.com/sparkray-ai/comfyui-sparkray) |
-| **n8n Community Node** | `@sparkray/n8n-nodes-sparkray` | [n8n-nodes-sparkray](https://github.com/sparkray-ai/n8n-nodes-sparkray) |
+| [sparkray-sdk](https://github.com/sparkray-ai/sparkray-sdk) | TypeScript / JavaScript SDK for Node.js | `@sparkray/sdk` |
+| [sparkray-python](https://github.com/sparkray-ai/sparkray-python) | Python SDK | `sparkray` |
+| [sparkray-go](https://github.com/sparkray-ai/sparkray-go) | Go SDK | `github.com/sparkray-ai/sparkray-go` |
+| [sparkray-php](https://github.com/sparkray-ai/sparkray-php) | PHP SDK | `sparkray/sparkray-php` |
+| [sparkray-java](https://github.com/sparkray-ai/sparkray-java) | Java SDK | `ai.sparkray:sparkray-java` |
+| [sparkray-cli](https://github.com/sparkray-ai/sparkray-cli) | Command-line client | `@sparkray/cli` |
+| [sparkray-mcp](https://github.com/sparkray-ai/sparkray-mcp) | Local (stdio) Model Context Protocol server for AI clients such as Claude Code, Cursor and Cline | `@sparkray/mcp` |
+| [sparkray-skill](https://github.com/sparkray-ai/sparkray-skill) | Agent Skill that teaches coding agents to quote, run and collect SparkRay tasks safely | `@sparkray/skill` |
+| [comfyui-sparkray](https://github.com/sparkray-ai/comfyui-sparkray) | ComfyUI custom nodes that run SparkRay models | `comfyui-sparkray` |
+| [n8n-nodes-sparkray](https://github.com/sparkray-ai/n8n-nodes-sparkray) | n8n community node with a quoted, capped paid run | `@sparkray/n8n-nodes-sparkray` |
 
 <br>
 

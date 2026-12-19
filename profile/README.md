@@ -150,7 +150,7 @@ Nothing is on a public package registry yet. Install from the source repository;
 | [sparkray-php](https://github.com/sparkray-ai/sparkray-php) | PHP SDK | `sparkray/sparkray-php` |
 | [sparkray-java](https://github.com/sparkray-ai/sparkray-java) | Java SDK | `ai.sparkray:sparkray-java` |
 | [sparkray-cli](https://github.com/sparkray-ai/sparkray-cli) | Command-line client | `@sparkray/cli` |
-| [sparkray-mcp](https://github.com/sparkray-ai/sparkray-mcp) | Local (stdio) Model Context Protocol server for AI clients such as Claude Code, Cursor and Cline | `@sparkray/mcp` |
+| [sparkray-mcp](https://github.com/sparkray-ai/sparkray-mcp) | Hosted Remote MCP at [https://mcp.sparkray.ai/mcp](https://mcp.sparkray.ai/mcp) with OAuth 2.1 or a direct `Authorization: Bearer sk-sr-…` header. Local stdio MCP runs on your machine and supports local file uploads. | `@sparkray/mcp` |
 | [sparkray-skill](https://github.com/sparkray-ai/sparkray-skill) | Agent Skill that teaches coding agents to quote, run and collect SparkRay tasks safely | `@sparkray/skill` |
 | [comfyui-sparkray](https://github.com/sparkray-ai/comfyui-sparkray) | ComfyUI custom nodes that run SparkRay models | `comfyui-sparkray` |
 | [n8n-nodes-sparkray](https://github.com/sparkray-ai/n8n-nodes-sparkray) | n8n community node with a quoted, capped paid run | `@sparkray/n8n-nodes-sparkray` |

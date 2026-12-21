@@ -157,6 +157,9 @@ pip install sparkray
 # Go SDK (zero runtime dependencies, Go 1.23+)
 go get github.com/sparkray-ai/sparkray-go@v0.2.0
 
+# PHP SDK (zero runtime dependencies, PHP 8.1+)
+composer require sparkray/sparkray-php
+
 # MCP Server (or connect directly to Hosted Remote MCP at https://mcp.sparkray.ai/mcp)
 npx @sparkray/mcp
 ```
@@ -166,12 +169,12 @@ npx @sparkray/mcp
 | [sparkray-sdk](https://github.com/sparkray-ai/sparkray-sdk) | TypeScript / JavaScript SDK for Node.js | [`@sparkray/sdk`](https://www.npmjs.com/package/@sparkray/sdk) (npm) |
 | [sparkray-python](https://github.com/sparkray-ai/sparkray-python) | Python SDK (sync & async, zero dependencies) | [`sparkray`](https://pypi.org/project/sparkray/) (PyPI) |
 | [sparkray-go](https://github.com/sparkray-ai/sparkray-go) | Go SDK (zero dependencies) | [`github.com/sparkray-ai/sparkray-go`](https://pkg.go.dev/github.com/sparkray-ai/sparkray-go) (pkg.go.dev) |
-| [sparkray-php](https://github.com/sparkray-ai/sparkray-php) | PHP 8.1+ SDK | `sparkray/sparkray-php` |
+| [sparkray-php](https://github.com/sparkray-ai/sparkray-php) | PHP 8.1+ SDK (zero dependencies) | [`sparkray/sparkray-php`](https://packagist.org/packages/sparkray/sparkray-php) (Packagist) |
 | [sparkray-java](https://github.com/sparkray-ai/sparkray-java) | Java / JVM SDK | `ai.sparkray:sparkray-java` |
 | [sparkray-cli](https://github.com/sparkray-ai/sparkray-cli) | Command-line client (`batch`, `compare`, `audio transcribe`, `webhooks replay`) | [`@sparkray/cli`](https://www.npmjs.com/package/@sparkray/cli) (npm) |
 | [sparkray-mcp](https://github.com/sparkray-ai/sparkray-mcp) | Hosted Remote MCP at [https://mcp.sparkray.ai/mcp](https://mcp.sparkray.ai/mcp) (OAuth 2.1 or `Bearer sk-sr-…`) & local stdio MCP | [`@sparkray/mcp`](https://www.npmjs.com/package/@sparkray/mcp) (npm) |
 | [sparkray-skill](https://github.com/sparkray-ai/sparkray-skill) | Agent Skill for Cursor, Claude Code and Codex | [`@sparkray/skill`](https://www.npmjs.com/package/@sparkray/skill) (npm) |
-| [comfyui-sparkray](https://github.com/sparkray-ai/comfyui-sparkray) | ComfyUI custom nodes for cloud image, video and audio models | [`comfyui-sparkray`](https://sparkray.ai/comfyui) |
+| [comfyui-sparkray](https://github.com/sparkray-ai/comfyui-sparkray) | ComfyUI custom nodes for cloud image, video and audio models | [`comfyui-sparkray`](https://registry.comfy.org/publishers/sparkray) (Comfy Registry) |
 | [n8n-nodes-sparkray](https://github.com/sparkray-ai/n8n-nodes-sparkray) | n8n community node with quoted, capped paid runs and billing webhooks | [`@sparkray/n8n-nodes-sparkray`](https://www.npmjs.com/package/@sparkray/n8n-nodes-sparkray) (npm) |
 
 <br>

@@ -10,6 +10,10 @@
 
 [**Get an API Key**](https://sparkray.ai/console/keys) &nbsp;·&nbsp; [Models](https://sparkray.ai/models) &nbsp;·&nbsp; [Documentation](https://sparkray.ai/docs) &nbsp;·&nbsp; [Status](https://status.sparkray.ai)
 
+<br>
+
+[![SparkRay API Status](https://status.sparkray.ai/badge.svg?theme=dark)](https://status.sparkray.ai)
+
 </div>
 
 <br>
@@ -50,7 +54,7 @@ Your App / Agent / Workflow (SDK · CLI · MCP · ComfyUI · n8n)
 | **Video** | Text-to-video, image-to-video and video editing<br><sub>Seedance · Kling · MiniMax · Wan · LTX · Vidu · Veo</sub> |
 | **Image** | Text-to-image, multi-reference editing and LoRA inference<br><sub>GPT Image · Nano Banana · Seedream · Qwen Image · FLUX · Z-Image</sub> |
 | **Text & Reasoning** | Chat with streaming over OpenAI-compatible endpoints<br><sub>Claude · GPT · Gemini · DeepSeek · Kimi · Qwen · GLM</sub> |
-| **Audio** | Text-to-speech and music generation<br><sub>Gemini TTS · Suno · MiniMax · Seed Speech</sub> |
+| **Audio** | Speech-to-text (`/v1/audio/transcriptions`), text-to-speech (`/v1/audio/speech`) and music generation<br><sub>Scribe V3 · Seed ASR · Gemini TTS · Suno · MiniMax</sub> |
 
 <div align="right"><a href="https://sparkray.ai/models"><b>Explore the full model catalog »</b></a></div>
 
@@ -138,22 +142,37 @@ The task ends as `succeeded`, `failed`, `expired` or `canceled`. `cost` is the r
 
 <br>
 
-## Ecosystem
+## Ecosystem & Official Packages
 
-Nothing is on a public package registry yet. Install from the source repository; registry packages follow with the first release under the names below.
+Official TypeScript, Python, CLI, MCP, Agent Skill, n8n and Go packages are published and ready to install:
 
-| Repository | What it is | Package name |
+```bash
+# TypeScript / JavaScript SDK & CLI
+npm install @sparkray/sdk
+npm install -g @sparkray/cli
+
+# Python SDK (zero runtime dependencies, Python 3.11+)
+pip install sparkray
+
+# Go SDK (zero runtime dependencies, Go 1.23+)
+go get github.com/sparkray-ai/sparkray-go@v0.2.0
+
+# MCP Server (or connect directly to Hosted Remote MCP at https://mcp.sparkray.ai/mcp)
+npx @sparkray/mcp
+```
+
+| Repository | What it is | Registry / Package |
 |:--|:--|:--|
-| [sparkray-sdk](https://github.com/sparkray-ai/sparkray-sdk) | TypeScript / JavaScript SDK for Node.js | `@sparkray/sdk` |
-| [sparkray-python](https://github.com/sparkray-ai/sparkray-python) | Python SDK | `sparkray` |
-| [sparkray-go](https://github.com/sparkray-ai/sparkray-go) | Go SDK | `github.com/sparkray-ai/sparkray-go` |
-| [sparkray-php](https://github.com/sparkray-ai/sparkray-php) | PHP SDK | `sparkray/sparkray-php` |
-| [sparkray-java](https://github.com/sparkray-ai/sparkray-java) | Java SDK | `ai.sparkray:sparkray-java` |
-| [sparkray-cli](https://github.com/sparkray-ai/sparkray-cli) | Command-line client | `@sparkray/cli` |
-| [sparkray-mcp](https://github.com/sparkray-ai/sparkray-mcp) | Hosted Remote MCP at [https://mcp.sparkray.ai/mcp](https://mcp.sparkray.ai/mcp) with OAuth 2.1 or a direct `Authorization: Bearer sk-sr-…` header. Local stdio MCP runs on your machine and supports local file uploads. | `@sparkray/mcp` |
-| [sparkray-skill](https://github.com/sparkray-ai/sparkray-skill) | Agent Skill that teaches coding agents to quote, run and collect SparkRay tasks safely | `@sparkray/skill` |
-| [comfyui-sparkray](https://github.com/sparkray-ai/comfyui-sparkray) | ComfyUI custom nodes that run SparkRay models | `comfyui-sparkray` |
-| [n8n-nodes-sparkray](https://github.com/sparkray-ai/n8n-nodes-sparkray) | n8n community node with a quoted, capped paid run | `@sparkray/n8n-nodes-sparkray` |
+| [sparkray-sdk](https://github.com/sparkray-ai/sparkray-sdk) | TypeScript / JavaScript SDK for Node.js | [`@sparkray/sdk`](https://www.npmjs.com/package/@sparkray/sdk) (npm) |
+| [sparkray-python](https://github.com/sparkray-ai/sparkray-python) | Python SDK (sync & async, zero dependencies) | [`sparkray`](https://pypi.org/project/sparkray/) (PyPI) |
+| [sparkray-go](https://github.com/sparkray-ai/sparkray-go) | Go SDK (zero dependencies) | [`github.com/sparkray-ai/sparkray-go`](https://pkg.go.dev/github.com/sparkray-ai/sparkray-go) (pkg.go.dev) |
+| [sparkray-php](https://github.com/sparkray-ai/sparkray-php) | PHP 8.1+ SDK | `sparkray/sparkray-php` |
+| [sparkray-java](https://github.com/sparkray-ai/sparkray-java) | Java / JVM SDK | `ai.sparkray:sparkray-java` |
+| [sparkray-cli](https://github.com/sparkray-ai/sparkray-cli) | Command-line client (`batch`, `compare`, `audio transcribe`, `webhooks replay`) | [`@sparkray/cli`](https://www.npmjs.com/package/@sparkray/cli) (npm) |
+| [sparkray-mcp](https://github.com/sparkray-ai/sparkray-mcp) | Hosted Remote MCP at [https://mcp.sparkray.ai/mcp](https://mcp.sparkray.ai/mcp) (OAuth 2.1 or `Bearer sk-sr-…`) & local stdio MCP | [`@sparkray/mcp`](https://www.npmjs.com/package/@sparkray/mcp) (npm) |
+| [sparkray-skill](https://github.com/sparkray-ai/sparkray-skill) | Agent Skill for Cursor, Claude Code and Codex | [`@sparkray/skill`](https://www.npmjs.com/package/@sparkray/skill) (npm) |
+| [comfyui-sparkray](https://github.com/sparkray-ai/comfyui-sparkray) | ComfyUI custom nodes for cloud image, video and audio models | [`comfyui-sparkray`](https://sparkray.ai/comfyui) |
+| [n8n-nodes-sparkray](https://github.com/sparkray-ai/n8n-nodes-sparkray) | n8n community node with quoted, capped paid runs and billing webhooks | [`@sparkray/n8n-nodes-sparkray`](https://www.npmjs.com/package/@sparkray/n8n-nodes-sparkray) (npm) |
 
 <br>
 
